@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from twenty_five.timer import timeit
 
 BATS = 100
@@ -18,8 +19,7 @@ def joltage1(banks):
         max_i += 1
         max_bat = bank[max_i]
         for i in range(max_i, BATS):
-            if bank[i] > max_bat:
-                max_bat = bank[i]
+            max_bat = max(max_bat, bank[i])
         digit2 = max_bat
 
         total += int(digit1 + digit2)

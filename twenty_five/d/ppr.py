@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from twenty_five.timer import timeit
 
 DIRECTIONS = [
@@ -91,8 +92,7 @@ def forklift2_optimized(layout):
             paper_count = 0
             for dr, dc in DIRECTIONS:
                 nr, nc = i + dr, j + dc
-                if 0 <= nr < R and 0 <= nc < C:
-                    if layout[nr][nc] == "@":
+                if 0 <= nr < R and 0 <= nc < C and layout[nr][nc] == "@":
                         paper_count += 1
             if paper_count <= 3:
                 queue.append((i, j))
@@ -107,11 +107,10 @@ def forklift2_optimized(layout):
 
         for dr, dc in DIRECTIONS:
             nr, nc = r + dr, c + dc
-            if 0 <= nr < R and 0 <= nc < C:
-                if layout[nr][nc] == "@":
-                    counts[nr][nc] -= 1
-                    if counts[nr][nc] == 3:
-                        queue.append((nr, nc))
+            if 0 <= nr < R and 0 <= nc < C and layout[nr][nc] == "@":
+                counts[nr][nc] -= 1
+                if counts[nr][nc] == 3:
+                    queue.append((nr, nc))
         total += 1
 
     return total

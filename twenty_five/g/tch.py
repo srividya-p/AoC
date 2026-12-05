@@ -1,5 +1,6 @@
 from copy import deepcopy
 from pathlib import Path
+
 from twenty_five.timer import timeit
 
 
@@ -22,9 +23,8 @@ def analyze_beams(splitters):
                     splitters[i][j + 1] = "|"
                     splitters[i + 1][j - 1] = "|"
                     splitters[i + 1][j + 1] = "|"
-            elif val == "|":
-                if i + 1 < R and splitters[i + 1][j] == ".":
-                    splitters[i + 1][j] = "|"
+            elif val == "|" and i + 1 < R and splitters[i + 1][j] == ".":
+                splitters[i + 1][j] = "|"
 
     return split_count
 

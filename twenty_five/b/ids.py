@@ -1,5 +1,7 @@
 from pathlib import Path
+
 from twenty_five.timer import timeit
+
 
 @timeit
 def sum_id1(ranges):

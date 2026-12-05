@@ -1,5 +1,6 @@
-from pathlib import Path
 from itertools import combinations
+from pathlib import Path
+
 from twenty_five.timer import timeit
 
 

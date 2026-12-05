@@ -1,7 +1,8 @@
-from pathlib import Path
-from twenty_five.timer import timeit
-from itertools import combinations
 import heapq
+from itertools import combinations
+from pathlib import Path
+
+from twenty_five.timer import timeit
 
 
 @timeit

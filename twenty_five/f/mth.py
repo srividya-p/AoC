@@ -1,5 +1,6 @@
 from math import prod
 from pathlib import Path
+
 from twenty_five.timer import timeit
 
 
